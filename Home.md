@@ -7,3 +7,7 @@ The idea was simple to create a weighing scale so that it can display your data 
 1. Acquiring a cheap(almost) body composition scale
 1. Hacking into it to get the required data out
 1. Collecting the data and posting into google sheet
+
+***
+### Phase1: Getting the scale
+After going through bunch of e-com website i finally settled for this [scale](https://www.flipkart.com/dr-trust-precision-body-composition-monitor-fat-analyzer-weighing-scale/p/itmffc4nmkv5dugu?pid=WSLFFC2ZZF7DK8RP) on flipkart it was cheap for the body composition feature it was offering. The idea was to get into its circuity, interface Arduino/Esp32/ATtiny via the display pins which should be able to extract all the info shown on the screen and post it to google sheet, if that failed for any reason minimal backup plan to interface [HX711(Strain Gauge Amp)](https://www.ebay.in/itm/253381756394?ViewItem=&item=253381756394) and pull at least weight data out.. seemed a rock solid plan so i went ahead with the purchase of scale.. now the endless wait till it drops by my doorstep........
