@@ -3,6 +3,7 @@
 
 The idea was simple to create a weighing scale so that it can display your data locally on its screen but also save it on google sheet so that weight gain/loss can be trended over time.. with this being the primary objective add-on's could be FAT%, Water%, Bone% etc(data emitted by those body composition scales)..
 
+
 ### Project Phases:
 1. Acquiring a cheap(almost) body composition scale
 1. Hacking into it to get the required data out
@@ -11,19 +12,19 @@ The idea was simple to create a weighing scale so that it can display your data 
 ***
 ### Phase1: Getting the scale
 After going through bunch of e-com website i finally settled for this [scale](https://www.flipkart.com/dr-trust-precision-body-composition-monitor-fat-analyzer-weighing-scale/p/itmffc4nmkv5dugu?pid=WSLFFC2ZZF7DK8RP) on flipkart it was cheap for the body composition feature it was offering. The idea was to get into its circuity, interface Arduino/Esp32/ATtiny via the display pins which should be able to extract all the info shown on the screen and post it to google sheet, if that failed for any reason minimal backup plan to interface [HX711(Strain Gauge Amp)](https://www.ebay.in/itm/253381756394?ViewItem=&item=253381756394) and pull at least weight data out.. seemed a rock solid plan so i went ahead with the purchase of scale.. now the endless wait till it drops by my doorstep........
-
+![Scale Product Image](https://github.com/LRagji/Google-Sheet-Weight-Scale/blob/master/scale.jpeg)
 ***
 ### Phase2: Diving into the unknown
 After i received my product i carefully went through all the functionality to familiarize myself with the menu options and verify if everything is working as expected out of the box, after few hours i dived into the unit got my screwdriver and opened all **13** screws phew!! carefully lifting up the cover panel i saw the main PCB and the 4 load cells..
-
+![Scale Opened Up Image](https://github.com/LRagji/Google-Sheet-Weight-Scale/blob/master/20180407_100305213_iOS.jpg)
 ***
 ### Phase3: Discovery
 As expected the main PCB had a COB which was near to impossible to hack i was left to use the strain gauge with the HX amp and Arduino, but then i discovered 8 pin package with clear marking on it AT24C02 i quickly googled the part number and found it was an serial EEPROM!!.. Now wondering what this was storing i further scanned the carefully and found a silkscreen part which was not populated which was printed as "BLE Modle" this gave me a hint that the board was actually designed for BLE but was later turned into a non wireless board. with these new discoveries i though the use the main board as is and see if i can get te weight out from there...
-
+![COB and the EEPROM](https://github.com/LRagji/Google-Sheet-Weight-Scale/blob/master/20180404_134155215_iOS.jpg)
 ***
 ### Phase4: Decoding the Matrix
 From the data sheet it was very clear that it was a serial interface i had to decode i quickly took out my [LabNation](https://www.lab-nation.com/) logic analyzer which i ordered via [Kickstarter](https://www.kickstarter.com/) few months back and started analyzing, and i stumbled upon the protocol which was UART 74000 baud rate 1 Stop bit from here on the i started decoding the frames and application frame it was more and more interesting to see how 8 bytes carried so much info.. following are the details of the decoded frames.
-
+![Logic Analyzer](https://github.com/LRagji/Google-Sheet-Weight-Scale/blob/master/LogicAnalyzer.jpg)
 ### Frame Fromat:(8 bytes)
 |  SOP | Byte 1 | Byte 2  | Byte 3  | Byte 4 | Byte 5 | Byte 6 | Byte 7 |
 |---|---|---|---|---|---|---|---|
